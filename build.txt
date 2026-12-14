@@ -1,2 +1,2 @@
-build:     418260b (Mouse, phone and the Machine design system (I11))
-built:     2026-12-13 23:32
+build:     9c31549 (Web: new builds reach open pages; in-app UPDATE button (I11))
+built:     2026-12-14 00:21

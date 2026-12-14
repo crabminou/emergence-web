@@ -93,7 +93,7 @@ body {
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 <link rel="manifest" href="index.manifest.json">
-<script>/* GitHub Pages cannot send COOP/COEP headers: Godot's service worker adds them, but its first automatic reload can land before the worker is active. Reload again once it is ready (at most 3 times a session). */ if (!self.crossOriginIsolated && "serviceWorker" in navigator) { const n = +(sessionStorage.getItem("coiReload") || 0); if (n < 3) navigator.serviceWorker.ready.then(() => { sessionStorage.setItem("coiReload", n + 1); location.reload(); }); }</script>
+<script>/* GitHub Pages cannot send COOP/COEP headers: Godot's service worker adds them, but its first automatic reload can land before the worker is active. Reload again once it is ready (at most 3 times a session). */ if (!self.crossOriginIsolated && "serviceWorker" in navigator) { const n = +(sessionStorage.getItem("coiReload") || 0); if (n < 3) navigator.serviceWorker.ready.then(() => { sessionStorage.setItem("coiReload", n + 1); location.reload(); }); } /* A new build: Godot's worker answers from its cache first, and a new worker waits until every tab of the site is closed (phones rarely close tabs), so a reload kept showing the old build. Ask the browser for a new worker on every visit, and when one is waiting send it the worker's own "update" message: it takes over and reloads the page (once per session, so it cannot loop). */ if ("serviceWorker" in navigator) { const swUpdate = (w) => { if (!w || sessionStorage.getItem("swUpdated")) return; sessionStorage.setItem("swUpdated", "1"); w.postMessage("update"); }; navigator.serviceWorker.getRegistration().then((reg) => { if (!reg) return; if (reg.waiting && navigator.serviceWorker.controller) swUpdate(reg.waiting); reg.addEventListener("updatefound", () => { const w = reg.installing; if (w) w.addEventListener("statechange", () => { if (w.state === "installed" && navigator.serviceWorker.controller) swUpdate(w); }); }); reg.update(); }); }</script>
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -112,7 +112,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":5374328,"index.wasm":38820072},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":5378796,"index.wasm":38820072},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
 const GODOT_THREADS_ENABLED = true;
 const engine = new Engine(GODOT_CONFIG);
 
