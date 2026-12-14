@@ -1,0 +1,18 @@
+# EMERGENCE web build on Apache (DreamHost). Copied into the build as .htaccess by ./build.sh web.
+# The Godot build uses threads, which need a cross-origin isolated page: these two headers.
+<IfModule mod_headers.c>
+  Header set Cross-Origin-Opener-Policy "same-origin"
+  Header set Cross-Origin-Embedder-Policy "require-corp"
+  Header set Cross-Origin-Resource-Policy "same-origin"
+</IfModule>
+AddType application/wasm .wasm
+AddType application/octet-stream .pck
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE application/wasm application/javascript text/html application/json
+</IfModule>
+# The service worker and page must not be cached long, so a new build is picked up.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/javascript "access plus 0 seconds"
+</IfModule>
